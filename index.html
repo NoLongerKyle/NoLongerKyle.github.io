@@ -7,7 +7,7 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <main class="browser-shell">
+  <main class="browser-shell" id="browser-shell">
     <header class="topbar">
       <nav class="tabs" id="tabs" aria-label="Browser tabs"></nav>
 
@@ -16,7 +16,7 @@
       </button>
 
       <div class="browser-actions">
-        <button class="avatar" id="profile" aria-label="Profile">C</button>
+        <button class="avatar" id="profile" aria-label="Workspace: Personal" title="Workspace: Personal" aria-haspopup="true" aria-expanded="false">P</button>
       </div>
     </header>
 
@@ -31,14 +31,15 @@
         <svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.34 5.66M20 11V5m0 6h-6"/></svg>
       </button>
 
-      <form class="address-bar" id="address-form">
+      <form class="address-bar" id="address-form" autocomplete="off">
         <button type="button" class="security-icon" id="security" aria-label="Site information" title="Site information">
           <svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.8-2.9 8.2-7 10-4.1-1.8-7-5.2-7-10V6l7-3Z"/><path d="M9.5 12l1.7 1.7 3.3-3.4"/></svg>
         </button>
-        <input id="address" type="text" aria-label="Address" autocomplete="off" spellcheck="false" value="nova://newtab">
+        <input id="address" type="text" aria-label="Address" autocomplete="off" spellcheck="false" value="nova://newtab" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="address-suggestions">
         <button type="button" class="bookmark-button" id="bookmark" aria-label="Bookmark this page" title="Bookmark">
           <svg viewBox="0 0 24 24"><path d="M7 3.5h10a1 1 0 0 1 1 1V21l-6-4-6 4V4.5a1 1 0 0 1 1-1Z"/></svg>
         </button>
+        <div class="address-suggestions" id="address-suggestions" role="listbox" aria-label="Suggestions" hidden></div>
       </form>
 
       <button class="icon-button" id="downloads" aria-label="Downloads" title="Downloads">
@@ -49,15 +50,23 @@
       </button>
     </section>
 
+    <nav class="bookmarks-bar" id="bookmarks-bar" aria-label="Bookmarks bar"></nav>
+
     <section class="content" id="content"></section>
   </main>
 
   <div class="menu-popover" id="menu-popover" hidden>
+    <button id="reopen-tab"><span>Reopen closed tab</span><kbd>Ctrl Shift T</kbd></button>
+    <button id="toggle-bookmarks-bar"><span>Show bookmarks bar</span><kbd>Ctrl Shift B</kbd></button>
+    <div class="menu-separator"></div>
     <button id="open-history"><span>History</span><kbd>Ctrl H</kbd></button>
     <button id="open-bookmarks"><span>Bookmarks</span></button>
     <button id="open-downloads"><span>Downloads</span><kbd>Ctrl J</kbd></button>
     <button id="open-settings"><span>Settings</span><kbd>Ctrl ,</kbd></button>
   </div>
+
+  <div class="menu-popover workspace-popover" id="workspace-popover" role="dialog" aria-label="Workspaces" hidden></div>
+  <div class="menu-popover tab-context-menu" id="tab-context-menu" role="menu" hidden></div>
 
   <script src="app.js"></script>
 </body>
